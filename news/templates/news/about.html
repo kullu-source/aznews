@@ -1,0 +1,24 @@
+{% extends 'news/base.html' %}
+
+{% block title %}About Us | AZ News{% endblock %}
+{% block description %}Independent, reader-focused journalism covering national affairs, business, technology, and everyday life in Nepal.{% endblock %}
+
+{% block content %}
+<section class="latest-page">
+    <div class="container">
+        <header class="page-heading">
+            <p class="eyebrow">Who We Are</p>
+            <h1>About AZ News</h1>
+            <p>Clear, timely, and grounded reporting on the stories shaping Nepal and the world around it.</p>
+        </header>
+        <div class="article-body">
+            <p>AZ News was built with a straightforward goal: to cut through the noise and deliver news that actually matters to our readers. Whether it is policy shifts in Kathmandu, emerging trends in local business and technology, or cultural moments across the provinces, we focus on reporting that is accurate, easy to follow, and free of unnecessary clickbait.</p>
+            
+            <p>Every story published on our platform is organized by category, from National Affairs and Economy to Sports and World News, so you can quickly find the updates you care about most. We verify our sources, credit original reporting, and prioritize context over sensationalism so you get the full picture rather than just a loud headline.</p>
+            
+            <p>Thank you for reading and making AZ News part of your daily routine. Have a story tip, correction, or feedback for our editorial desk? Reach out through our <a href="{% url 'contact' %}" style="color: #fc3f00; font-weight: 600; text-decoration: underline;">contact page</a>. We are always listening.</p>
+        </div>
+        <a class="article-button" href="{% url 'latest_news' %}">Read the Latest Stories</a>
+    </div>
+</section>
+{% endblock %}

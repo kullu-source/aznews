@@ -1,0 +1,3 @@
+{% if credit %}Image: {{ credit }}{% else %}Image details{% endif %}
+{% if source_url %} · <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">Photo source</a>{% endif %}
+{% if license_url %} · <a href="{{ license_url }}" target="_blank" rel="noopener noreferrer">License</a>{% endif %}

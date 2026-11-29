@@ -1,0 +1,47 @@
+{% extends 'news/base.html' %}
+{% block title %}{% if search_query %}Search: {{ search_query }}{% else %}Latest News{% endif %} | AZ News{% endblock %}
+{% block description %}Browse the latest stories published by AZ News.{% endblock %}
+
+{% block content %}
+<section class="latest-page">
+    <div class="container">
+        <header class="page-heading">
+            <p class="eyebrow">AZ News desk</p>
+            <h1>{% if search_query %}Search results{% else %}Latest news{% endif %}</h1>
+            {% if search_query %}<p>Showing stories matching “{{ search_query }}”.</p>{% else %}<p>Reporting and context, updated as stories develop.</p>{% endif %}
+        </header>
+        <form class="news-search" action="{% url 'latest_news' %}" method="get" role="search">
+            <label for="latest-search">Search stories</label>
+            <div>
+                <input id="latest-search" type="search" name="q" value="{{ search_query }}" placeholder="Try a topic or keyword">
+                <button type="submit">Search</button>
+            </div>
+        </form>
+        <div class="news-card-grid latest-story-grid">
+            {% for item in articles %}
+                <article class="news-card">
+                    {% if item.image %}
+                        <figure class="news-card-media">
+                            <a href="{% url 'article_detail' item.slug %}">
+                                <img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy" decoding="async">
+                            </a>
+                            {% if item.image_credit or item.image_credit_url or item.image_license_url %}
+                                <figcaption>{% include 'news/includes/image_credit.html' with credit=item.image_credit source_url=item.image_credit_url license_url=item.image_license_url %}</figcaption>
+                            {% endif %}
+                        </figure>
+                    {% endif %}
+                    <a class="article-category" href="{% url 'category_detail' item.category.slug %}">{{ item.category.name }}</a>
+                    <h2><a href="{% url 'article_detail' item.slug %}">{{ item.title }}</a></h2>
+                    <p>{{ item.summary }}</p>
+                    <time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"j F Y" }}</time>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h2>{% if search_query %}No stories found{% else %}No stories published yet{% endif %}</h2>
+                    <p>{% if search_query %}Try a different search term.{% else %}Check back soon for the latest reporting.{% endif %}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

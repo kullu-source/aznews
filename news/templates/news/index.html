@@ -1,0 +1,141 @@
+{% extends 'news/base.html' %}
+
+{% block title %}AZ News | Nepal News Today{% endblock %}
+{% block description %}English-language news and reporting from Nepal, with context from beyond its borders.{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <div class="container">
+        <header class="edition-heading">
+            <p class="eyebrow">AZ News · Nepal edition</p>
+            <h1>News from Nepal.<br>Context that matters.</h1>
+            <p><b>Reporting across politics, communities, business, culture, sports, technology and more.</b></p>
+            <time datetime="{% now 'Y-m-d' %}">{% now "l, j F Y" %}</time>
+        </header>
+
+        {% if lead_article %}
+            <section class="lead-grid" aria-labelledby="lead-heading">
+                <article class="lead-story">
+                    {% if lead_article.image %}
+                        <figure class="lead-story-media">
+                            <a href="{% url 'article_detail' lead_article.slug %}">
+                                <img src="{{ lead_article.image.url }}" alt="{{ lead_article.image_alt|default:lead_article.title }}" fetchpriority="high" decoding="async">
+                            </a>
+                            {% if lead_article.image_credit or lead_article.image_credit_url or lead_article.image_license_url %}
+                                <figcaption>{% include 'news/includes/image_credit.html' with credit=lead_article.image_credit source_url=lead_article.image_credit_url license_url=lead_article.image_license_url %}</figcaption>
+                            {% endif %}
+                        </figure>
+                    {% endif %}
+                    <a class="article-category" href="{% url 'category_detail' lead_article.category.slug %}">{{ lead_article.category.name }}</a>
+                    <h2 id="lead-heading"><a href="{% url 'article_detail' lead_article.slug %}">{{ lead_article.title }}</a></h2>
+                    <p class="lead-summary">{{ lead_article.summary }}</p>
+                    <div class="article-byline">
+                        {% if lead_article.author %}<span>By {{ lead_article.author.get_full_name|default:lead_article.author.username }}</span>{% endif %}
+                        <time datetime="{{ lead_article.published_at|date:'c' }}">{{ lead_article.published_at|date:"j F Y" }}</time>
+                    </div>
+                    <a class="read-story-link" href="{% url 'article_detail' lead_article.slug %}">Read the story <span aria-hidden="true">→</span></a>
+                </article>
+
+                <aside class="headline-rail" aria-labelledby="headline-rail-title">
+                    <h2 id="headline-rail-title">More from Nepal</h2>
+                    {% for item in headlines %}
+                        <article class="headline-item">
+                            {% if item.image %}
+                                <figure class="headline-item-media">
+                                    <a href="{% url 'article_detail' item.slug %}">
+                                        <img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy" decoding="async">
+                                    </a>
+                                    {% if item.image_credit or item.image_credit_url or item.image_license_url %}
+                                        <figcaption>{% include 'news/includes/image_credit.html' with credit=item.image_credit source_url=item.image_credit_url license_url=item.image_license_url %}</figcaption>
+                                    {% endif %}
+                                </figure>
+                            {% endif %}
+                            <a class="article-category" href="{% url 'category_detail' item.category.slug %}">{{ item.category.name }}</a>
+                            <h3><a href="{% url 'article_detail' item.slug %}">{{ item.title }}</a></h3>
+                            <time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"j M Y" }}</time>
+                        </article>
+                    {% empty %}
+                        <p class="muted-copy">More Nepal reporting will appear here as it is published.</p>
+                    {% endfor %}
+                </aside>
+            </section>
+
+            {% if latest_articles %}
+                <section class="news-section" aria-labelledby="latest-nepal-title">
+                    <div class="news-section-heading">
+                        <div>
+                            <p class="eyebrow">The latest</p>
+                            <h2 id="latest-nepal-title">More Nepal news</h2>
+                        </div>
+                        <a href="{% url 'latest_news' %}">All stories <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="news-card-grid">
+                        {% for item in latest_articles %}
+                            <article class="news-card">
+                                {% if item.image %}
+                                    <figure class="news-card-media">
+                                        <a href="{% url 'article_detail' item.slug %}">
+                                            <img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy" decoding="async">
+                                        </a>
+                                        {% if item.image_credit %}<figcaption>Image: {{ item.image_credit }}</figcaption>{% endif %}
+                                    </figure>
+                                {% endif %}
+                                <a class="article-category" href="{% url 'category_detail' item.category.slug %}">{{ item.category.name }}</a>
+                                <h3><a href="{% url 'article_detail' item.slug %}">{{ item.title }}</a></h3>
+                                <p>{{ item.summary }}</p>
+                                <time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"j F Y" }}</time>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        {% else %}
+            <section class="empty-state nepal-news-empty">
+                <p class="eyebrow">Your Nepal desk</p>
+                <h2>Ready for your first story</h2>
+                <p>There are no published Nepal stories yet. Add a verified report in Django Admin and it will appear here.</p>
+                <a class="article-button" href="{% url 'admin:news_article_add' %}">Add an article</a>
+            </section>
+        {% endif %}
+
+        {% if world_articles %}
+            <section class="news-section world-section" aria-labelledby="world-news-title">
+                <div class="news-section-heading">
+                    <div>
+                        <p class="eyebrow">Beyond Nepal</p>
+                        <h2 id="world-news-title">Around the world</h2>
+                    </div>
+                </div>
+                <div class="world-story-list">
+                    {% for item in world_articles %}
+                        <article class="world-story">
+                            {% if item.image %}
+                                <figure class="world-story-media">
+                                    <img class="world-story-image" src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy" decoding="async">
+                                    {% if item.image_credit or item.image_credit_url or item.image_license_url %}
+                                        <figcaption>{% include 'news/includes/image_credit.html' with credit=item.image_credit source_url=item.image_credit_url license_url=item.image_license_url %}</figcaption>
+                                    {% endif %}
+                                </figure>
+                            {% endif %}
+                            <a class="article-category" href="{% url 'category_detail' item.category.slug %}">{{ item.category.name }}</a>
+                            <h3><a href="{% url 'article_detail' item.slug %}">{{ item.title }}</a></h3>
+                            <time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"j F Y" }}</time>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if categories %}
+            <nav class="section-directory" aria-label="News sections">
+                <h2>Browse sections</h2>
+                <div class="section-pills">
+                    {% for category in categories %}
+                        <a href="{% url 'category_detail' category.slug %}">{{ category.name }}</a>
+                    {% endfor %}
+                </div>
+            </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

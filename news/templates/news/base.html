@@ -1,0 +1,335 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>{% block title %}AZ News | Nepal and beyond{% endblock %}</title>
+        <meta name="description" content="{% block description %}Independent reporting from Nepal, with clear context from around the world.{% endblock %}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/img/favicon.ico' %}">
+
+        <!-- CSS here -->
+        <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/owl.carousel.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/flaticon.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/slicknav.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/animate.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/fontawesome-all.min.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/themify-icons.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/nice-select.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}?v=11">
+        <style>
+            .footer-area .footer-links li {
+                margin-bottom: 10px;
+            }
+            .footer-area .footer-links li a {
+                color: #cfd6dc;
+                transition: color 0.2s ease, padding-left 0.2s ease;
+            }
+            .footer-area .footer-links li a:hover {
+                color: #fc3f00;
+                padding-left: 4px;
+            }
+            .footer-area .footer-read-more {
+                color: #ffffff;
+                font-weight: 600;
+                border-bottom: 1px solid #fc3f00;
+                padding-bottom: 2px;
+                display: inline-block;
+                transition: color 0.2s ease, border-color 0.2s ease;
+            }
+            .footer-area .footer-read-more:hover {
+                color: #fc3f00;
+            }
+            .footer-bottom-area .footer-menu ul li a {
+                color: #cfd6dc;
+                transition: color 0.2s ease;
+            }
+            .footer-bottom-area .footer-menu ul li a:hover {
+                color: #fc3f00;
+            }
+
+            /* Compact Inline Navbar Search */
+            .nav-search-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                position: relative;
+            }
+            .nav-search-toggle {
+                background: none;
+                border: none;
+                color: #141c24;
+                font-size: 16px;
+                cursor: pointer;
+                padding: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition: color 0.2s ease;
+            }
+            .nav-search-toggle:hover {
+                color: #fc3f00;
+            }
+            .nav-inline-search-form {
+                display: none;
+                align-items: center;
+                background: #ffffff;
+                border: 1px solid #d0d7de;
+                border-radius: 4px;
+                padding: 2px 6px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            }
+            .nav-inline-search-form.active {
+                display: inline-flex;
+            }
+            .nav-inline-search-form input {
+                border: none;
+                outline: none;
+                font-size: 13px;
+                padding: 5px 8px;
+                width: 170px;
+                color: #141c24;
+                background: transparent;
+            }
+            .nav-inline-search-form button {
+                background: none;
+                border: none;
+                color: #141c24;
+                font-size: 13px;
+                cursor: pointer;
+                padding: 4px 6px;
+            }
+            .nav-inline-search-form button:hover {
+                color: #fc3f00;
+            }
+        </style>
+        {% block extra_css %}{% endblock %}
+    </head>
+
+    <body>
+        <!-- Preloader Start -->
+        <div id="preloader-active">
+            <div class="preloader d-flex align-items-center justify-content-center">
+                <div class="preloader-inner position-relative">
+                    <div class="preloader-circle"></div>
+                    <div class="preloader-img pere-text">
+                        <span class="brand-mark"><span>AZ</span> News</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Preloader End -->
+
+        <header>
+            <!-- Header Start -->
+            <div class="header-area">
+                <div class="main-header ">
+                    <div class="header-top black-bg d-none d-md-block">
+                        <div class="container">
+                            <div class="col-xl-12">
+                                <div class="row d-flex justify-content-between align-items-center">
+                                    <div class="header-info-left">
+                                        <ul>     
+                                            <li><i class="far fa-calendar-alt" aria-hidden="true"></i> {% now "l, j F Y" %}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="header-info-right">Reporting from Nepal, with wider context.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-mid d-none d-md-block">
+                        <div class="container">
+                            <div class="row d-flex align-items-center">
+                                <!-- Logo -->
+                                <div class="col-xl-3 col-lg-3 col-md-3">
+                                    <div class="logo">
+                                        <a href="{% url 'index' %}" aria-label="AZ News home"><span class="brand-mark"><span>AZ</span> News</span></a>
+                                    </div>
+                                </div>
+                            
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-bottom header-sticky">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-xl-9 col-lg-9 col-md-12 header-flex">
+                                    <!-- sticky -->
+                                    <div class="sticky-logo">
+                                        <a href="{% url 'index' %}" aria-label="AZ News home"><span class="brand-mark"><span>AZ</span> News</span></a>
+                                    </div>
+                                    <!-- Main-menu -->
+                                    <div class="main-menu d-none d-md-block">
+                                        <nav>                  
+                                            <ul id="navigation">    
+                                                <li><a href="{% url 'index' %}">Home</a></li>
+                                                <li><a href="{% url 'category' %}">Categories</a></li>
+                                                <li><a href="{% url 'latest_news' %}">Latest News</a></li>
+                                                <li><a href="{% url 'about' %}">About</a></li>
+                                                <li><a href="{% url 'contact' %}">Contact</a></li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>             
+                                <div class="col-xl-3 col-lg-3 col-md-4">
+                                    <div class="header-right-btn f-right d-none d-lg-block nav-search-wrapper" id="navSearchWrapper">
+                                        <button type="button" class="nav-search-toggle" id="navSearchToggle" aria-label="Search stories">
+                                            <i class="fas fa-search" aria-hidden="true"></i>
+                                        </button>
+                                        <form action="{% url 'latest_news' %}" method="get" class="nav-inline-search-form" id="navInlineSearchForm">
+                                            <input type="text" name="q" id="navSearchInput" placeholder="Search stories..." value="{{ request.GET.q|default:'' }}" autocomplete="off">
+                                            <button type="submit" aria-label="Submit search">
+                                                <i class="fas fa-search" aria-hidden="true"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- Mobile Menu -->
+                                <div class="col-12">
+                                    <a class="mobile-brand d-md-none" href="{% url 'index' %}">AZ <span>NEWS</span></a>
+                                    <div class="mobile_menu d-block d-md-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Header End -->
+        </header>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer>
+            <!-- Footer Start-->
+            <div class="footer-area footer-padding fix">
+                <div class="container">
+                    <div class="row d-flex justify-content-between">
+                        <div class="col-xl-5 col-lg-5 col-md-7 col-sm-12">
+                            <div class="single-footer-caption">
+                                <div class="footer-logo">
+                                    <a href="{% url 'index' %}"><span class="brand-mark"><span>AZ</span> News</span></a>
+                                </div>
+                                <div class="footer-tittle">
+                                    <div class="footer-pera">
+                                        <p>Straightforward reporting on politics, business, tech, and daily life across Nepal, plus stories that matter beyond.</p>
+                                    </div>
+                                </div>
+                                <a class="footer-read-more" href="{% url 'about' %}">Our Mission <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+                            <div class="single-footer-caption mt-60">
+                                <div class="footer-tittle">
+                                    <h4>Sections</h4>
+                                    <ul class="footer-links">
+                                        <li><a href="{% url 'index' %}">Home</a></li>
+                                        <li><a href="{% url 'latest_news' %}">Latest News</a></li>
+                                        <li><a href="{% url 'category' %}">Categories</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 col-md-5 col-sm-6">
+                            <div class="single-footer-caption mb-50 mt-60">
+                                <div class="footer-tittle">
+                                    <h4>Desk &amp; Tips</h4>
+                                    <p>Have a story lead, correction, or note for the newsroom?</p>
+                                    <a class="footer-read-more" href="{% url 'contact' %}">Send a Tip <span aria-hidden="true">→</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- footer-bottom area -->
+            <div class="footer-bottom-area">
+                <div class="container">
+                    <div class="footer-border">
+                        <div class="row d-flex align-items-center justify-content-between">
+                            <div class="col-lg-6">
+                                <div class="footer-copy-right">
+                                    <p>&copy; {% now "Y" %} AZ News. All rights reserved. Theme by <a href="https://colorlib.com">Colorlib</a>.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="footer-menu f-right">
+                                    <ul>                             
+                                        <li><a href="{% url 'about' %}">About</a></li>
+                                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End-->
+        </footer>
+
+        <!-- JS here -->
+        <script src="{% static 'assets/js/vendor/modernizr-3.5.0.min.js' %}"></script>
+        <script src="{% static 'assets/js/vendor/jquery-1.12.4.min.js' %}"></script>
+        <script src="{% static 'assets/js/popper.min.js' %}"></script>
+        <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.slicknav.min.js' %}"></script>
+        <script src="{% static 'assets/js/owl.carousel.min.js' %}"></script>
+        <script src="{% static 'assets/js/slick.min.js' %}"></script>
+        <script src="{% static 'assets/js/gijgo.min.js' %}"></script>
+        <script src="{% static 'assets/js/wow.min.js' %}"></script>
+        <script src="{% static 'assets/js/animated.headline.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.magnific-popup.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.ticker.js' %}"></script>
+        <script src="{% static 'assets/js/site.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.scrollUp.min.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.nice-select.min.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+        <script src="{% static 'assets/js/contact.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.form.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.validate.min.js' %}"></script>
+        <script src="{% static 'assets/js/mail-script.js' %}"></script>
+        <script src="{% static 'assets/js/jquery.ajaxchimp.min.js' %}"></script>
+        <script src="{% static 'assets/js/plugins.js' %}"></script>
+        <script src="{% static 'assets/js/main.js' %}"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const toggleBtn = document.getElementById("navSearchToggle");
+                const searchForm = document.getElementById("navInlineSearchForm");
+                const searchInput = document.getElementById("navSearchInput");
+                const wrapper = document.getElementById("navSearchWrapper");
+
+                if (toggleBtn && searchForm && searchInput) {
+                    toggleBtn.addEventListener("click", function (e) {
+                        e.stopPropagation();
+                        toggleBtn.style.display = "none";
+                        searchForm.classList.add("active");
+                        searchInput.focus();
+                    });
+
+                    document.addEventListener("click", function (e) {
+                        if (wrapper && !wrapper.contains(e.target) && !searchInput.value.trim()) {
+                            searchForm.classList.remove("active");
+                            toggleBtn.style.display = "inline-flex";
+                        }
+                    });
+
+                    document.addEventListener("keydown", function (e) {
+                        if (e.key === "Escape") {
+                            searchForm.classList.remove("active");
+                            toggleBtn.style.display = "inline-flex";
+                        }
+                    });
+                }
+            });
+        </script>
+        {% block extra_js %}{% endblock %}
+    </body>
+</html>

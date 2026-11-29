@@ -1,0 +1,52 @@
+{% extends 'news/base.html' %}
+
+{% block title %}Contact AZ News{% endblock %}
+{% block description %}Send the AZ News team a message using our contact form.{% endblock %}
+
+{% block content %}
+<section class="contact-section latest-page">
+    <div class="container">
+        <header class="page-heading">
+            <p class="eyebrow">Contact</p>
+            <h1>Get in touch</h1>
+            <p>Send a message to the AZ News team. Messages are saved for staff to review.</p>
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-lg-8">
+                <form method="post" class="form-contact">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        {% if field.name == "privacy_acknowledged" %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field }} {{ field.label }}
+                                </label>
+                                {% for error in field.errors %}
+                                    <p class="text-danger">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% for error in field.errors %}
+                                    <p class="text-danger">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    <p>We use your details only to respond to this message. Please don't include sensitive personal information.</p>
+                    <button type="submit" class="button button-contactForm btn_1 boxed-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

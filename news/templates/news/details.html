@@ -1,0 +1,58 @@
+{% extends 'news/base.html' %}
+{% block title %}{% if article %}{{ article.title }} | AZ News{% else %}Latest news | AZ News{% endif %}{% endblock %}
+{% block description %}{% if article %}{{ article.summary }}{% else %}Read the latest reporting from AZ News.{% endif %}{% endblock %}
+
+{% block content %}
+<section class="article-page">
+    <div class="container">
+        {% if article %}
+            <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'index' %}">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="{% url 'category_detail' article.category.slug %}">{{ article.category.name }}</a>
+            </nav>
+            <div class="row">
+                <div class="col-lg-8">
+                    <article class="article-detail">
+                        <a class="article-category" href="{% url 'category_detail' article.category.slug %}">{{ article.category.name }}</a>
+                        <h1>{{ article.title }}</h1>
+                        <p class="article-summary">{{ article.summary }}</p>
+                        <div class="article-byline">
+                            {% if article.author %}<span>By {{ article.author.get_full_name|default:article.author.username }}</span>{% endif %}
+                            <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"F j, Y" }}</time>
+                        </div>
+                        {% if article.image %}
+                            <img class="article-cover" src="{{ article.image.url }}" alt="{{ article.image_alt|default:article.title }}">
+                            {% if article.image_credit or article.image_credit_url or article.image_license_url %}
+                                <p class="image-credit">{% include 'news/includes/image_credit.html' with credit=article.image_credit source_url=article.image_credit_url license_url=article.image_license_url %}</p>
+                            {% endif %}
+                        {% endif %}
+                        <div class="article-body">{{ article.body|linebreaks }}</div>
+                        {% if article.source_url %}
+                            <p class="article-source">Source: <a href="{{ article.source_url }}" target="_blank" rel="noopener noreferrer">{{ article.source_name|default:article.source_url }}</a></p>
+                        {% endif %}
+                    </article>
+                </div>
+                <aside class="col-lg-4 article-sidebar" aria-label="Related stories">
+                    <h2>More to read</h2>
+                    {% for item in related_articles %}
+                        <article class="related-story">
+                            <a class="article-category" href="{% url 'category_detail' item.category.slug %}">{{ item.category.name }}</a>
+                            <h3><a href="{% url 'article_detail' item.slug %}">{{ item.title }}</a></h3>
+                            <time datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"M j, Y" }}</time>
+                        </article>
+                    {% empty %}
+                        <p>More stories are coming soon.</p>
+                    {% endfor %}
+                </aside>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h1>No stories published yet</h1>
+                <p>Check back soon for the latest reporting.</p>
+                <a class="article-button" href="{% url 'index' %}">Back to home</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
